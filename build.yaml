@@ -1,26 +1,17 @@
-# This file generates the GitHub Actions matrix
-# For simple board + shield combinations, add them
-# to the top level board and shield arrays, for more
-# control, add individual board + shield combinations to
-# the `include` property, e.g:
-#
-# board: [ "nice_nano_v2" ]
-# shield: [ "corne_left", "corne_right" ]
-# include:
-#   - board: bdn9_rev2
-#   - board: nice_nano_v2
-#     shield: reviung41
-#
----
-# This file generates the GitHub Actions matrix
-# ... (rest of the header comments)
+# This file generates the GitHub Actions matrix.
+# See https://zmk.dev/docs/user-setup for details.
 ---
 include:
-  # 1. Right Half (Standard Build)
+  # Left half = central (connects to the computer). ZMK Studio runs here.
+  - board: nice_nano_v2
+    shield: lily58_left nice_oled
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n
+
+  # Right half = peripheral (has the rotary encoder).
   - board: nice_nano_v2
     shield: lily58_right nice_oled
 
-  # 2. Left Half (Standard Build)
-  # This should pass cleanly now.
+  # Flash this to either half first if pairing ever gets stuck.
   - board: nice_nano_v2
-    shield: lily58_left nice_oled
+    shield: settings_reset

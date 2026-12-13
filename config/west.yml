@@ -6,13 +6,15 @@ manifest:
     - name: mctechnology17
       url-base: https://github.com/mctechnology17
   projects:
+    # Pinned to v0.3: ZMK main moved to a newer Zephyr (board names changed,
+    # e.g. nice_nano_v2 no longer exists) and zmk-nice-oled is tested on v0.3.
     - name: zmk
       remote: zmkfirmware
-      revision: main
+      revision: v0.3
       import: app/west.yml
     # support nice_oled and nice_epaper
     - name: zmk-nice-oled
       remote: mctechnology17
-      revision: main
+      revision: zmk-v0.3
   self:
     path: config

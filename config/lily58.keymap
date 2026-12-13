@@ -8,6 +8,21 @@
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
 
+/*
+ * Encoder wiring (applied after the stock lily58 shield, on both halves).
+ * The shield enables an encoder called left_encoder on both halves; there is
+ * no encoder on the left, so turn it off and use right_encoder (defined in
+ * lily58_left.overlay / lily58_right.overlay) as the only sensor.
+ */
+&left_encoder {
+    status = "disabled";
+};
+
+&sensors {
+    sensors = <&right_encoder>;
+    triggers-per-rotation = <20>;
+};
+
 / {
     keymap {
         compatible = "zmk,keymap";

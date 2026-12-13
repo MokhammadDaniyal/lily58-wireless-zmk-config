@@ -1,12 +1,22 @@
+/*
+ * Rotary encoder: only the RIGHT half has one (pro_micro pins 21 / 20).
+ *
+ * Keep this node identical in lily58_left.overlay and lily58_right.overlay
+ * except for "status". It is "okay" on the right half and "disabled" on the
+ * left, so the left half (which runs the keymap) still knows sensor 0 exists
+ * and lives on the right half. If the knob turns the wrong way, swap 21 and 20
+ * in BOTH files.
+ *
+ * Note: overlays in config/ are applied BEFORE the stock lily58 shield, so the
+ * shield's own nodes (left_encoder, sensors) are adjusted in lily58.keymap.
+ */
+
 / {
     right_encoder: encoder_right {
         compatible = "alps,ec11";
+        a-gpios = <&pro_micro 21 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+        b-gpios = <&pro_micro 20 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
         steps = <80>;
         status = "disabled";
     };
-};
-
-&sensors {
-    sensors = <&right_encoder>;
-    triggers-per-rotation = <20>;
 };
